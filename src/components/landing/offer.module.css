@@ -1,0 +1,39 @@
+.ticket {
+  --copy: #514d45;
+  --hair: #2225;
+  --accent: #312d27;
+  mask-image:
+    radial-gradient(circle at 0 50%, transparent 18px, #000 19px),
+    radial-gradient(circle at 100% 50%, transparent 18px, #000 19px);
+  mask-composite: intersect;
+}
+.ticket::after {
+  content: "";
+  position: absolute;
+  left: 45%;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed #201e1e55;
+}
+@media (max-width: 760px) {
+  .ticket::after {
+    display: none;
+  }
+}
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+.faq summary::after {
+  content: "";
+  flex: none;
+  width: 17px;
+  height: 17px;
+  background:
+    linear-gradient(currentColor 0 0) center/2px 100% no-repeat,
+    linear-gradient(currentColor 0 0) center/100% 2px no-repeat;
+  transition: transform 180ms var(--out);
+}
+.faq details[open] summary::after {
+  transform: rotate(45deg);
+  color: var(--accent);
+}

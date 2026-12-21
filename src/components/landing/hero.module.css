@@ -1,0 +1,97 @@
+.liveFilm::before {
+  content: "";
+  position: absolute;
+  width: 175%;
+  aspect-ratio: 1;
+  z-index: -1;
+  background: repeating-radial-gradient(
+    ellipse 62% 44% at 50% 50%,
+    transparent 0 1.65%,
+    var(--accent) 1.75% 2.1%,
+    transparent 2.2% 2.8%
+  );
+  transform: rotate(-25deg);
+  mask-image:
+    linear-gradient(transparent 8%, black 27%),
+    radial-gradient(ellipse at 70% 50%, #000 26%, transparent 64%);
+  mask-composite: intersect;
+}
+.liveFilm::after {
+  content: "";
+  position: absolute;
+  inset: -1% 4% 2% 5%;
+  background:
+    radial-gradient(circle, #1e1e1f 1px, transparent 1.4px) 0 0/5px 5px,
+    var(--accent);
+  z-index: -1;
+  transform: rotate(-13deg);
+  clip-path: polygon(
+    0 28%,
+    95% 3%,
+    92% 6%,
+    100% 5%,
+    94% 7%,
+    100% 14%,
+    97% 35%,
+    100% 45%,
+    96% 48%,
+    99% 74%,
+    47% 87%,
+    41% 86%,
+    0 100%,
+    5% 88%,
+    2% 82%,
+    3% 57%
+  );
+}
+.livePrint::before,
+.livePrint::after {
+  content: "";
+  position: absolute;
+  width: 46%;
+  height: 7%;
+  background: url(/grain.png), #cbbf9d;
+  background-blend-mode: soft-light;
+  opacity: 0.84;
+  z-index: 2;
+  top: -4%;
+  left: 25%;
+  transform: rotate(-10deg);
+  clip-path: polygon(
+    0 1%,
+    100% 0%,
+    98% 20%,
+    100% 30%,
+    98% 47%,
+    100% 66%,
+    98% 87%,
+    100% 100%,
+    0 99%,
+    2% 88%,
+    0 77%,
+    3% 52%,
+    0 39%,
+    2% 16%
+  );
+}
+.livePrint::after {
+  top: auto;
+  bottom: -4%;
+  left: 44%;
+  width: 35%;
+  height: 5%;
+  rotate: 12deg;
+}
+
+.livePrint {
+  border: 9px solid #eae5da;
+  box-shadow: -15px 25px 48px #0009;
+  background: #171615;
+  transform: rotate(6deg);
+}
+@media (max-width: 760px) {
+  .livePrint {
+    border-width: 6px;
+    transform: rotate(4deg);
+  }
+}

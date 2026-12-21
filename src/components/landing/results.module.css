@@ -1,25 +1,12 @@
-.results {
-  width: var(--frame);
-  margin: auto;
-  position: relative;
-  display: grid;
-  grid-template-columns: 58% 38%;
-  column-gap: 4%;
-  align-items: center;
-  padding: clamp(90px, 9vw, 154px) 2% clamp(68px, 7vw, 118px);
-  isolation: isolate;
-}
-.pitch {
-  container-type: inline-size;
-}
-.results h2 {
+.views,
+.songs {
   position: relative;
   white-space: nowrap;
   font-size: 20.15cqw;
   line-height: 1;
   letter-spacing: -0.038em;
 }
-.results h2 span {
+.views span {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -30,14 +17,15 @@
   color: var(--accent);
   margin-bottom: 4cqw;
 }
-.results h2 span::after {
+.views span::after {
   content: "";
   height: 2px;
   flex: auto;
   background: var(--accent);
   opacity: 0.5;
 }
-.results em {
+.views em,
+.songs em {
   position: absolute;
   right: 0;
   bottom: -1%;
@@ -74,10 +62,6 @@
 .platforms a:first-child svg {
   width: 1.28em;
 }
-.pitch p {
-  max-width: 26em;
-  font-size: clamp(17px, 3cqw, 22px);
-}
 
 .platforms a {
   font-weight: 700;
@@ -101,32 +85,11 @@
 .sleeves img:nth-child(even) {
   rotate: 4deg;
 }
-.pitch .songs {
+.songs {
   font-size: 19cqw;
 }
 .songs em {
   font-size: 7cqw;
-}
-.capture {
-  display: block;
-  width: min(100%, 560px);
-  margin-top: 24px;
-}
-.capture span {
-  color: var(--accent);
-}
-.capture img {
-  display: block;
-  width: 100%;
-  height: auto;
-  max-height: 300px;
-  object-fit: contain;
-  object-position: left;
-}
-.capture span {
-  display: inline-block;
-  margin-top: 8px;
-  font-weight: 650;
 }
 .press {
   position: relative;
@@ -265,24 +228,14 @@
   }
 }
 @media (max-width: 760px) {
-  .results {
-    display: block;
-    padding: 70px 0 52px;
-  }
-  .pitch {
-    position: relative;
-    z-index: 1;
-  }
-  .results h2 span {
+  .views span {
     margin-bottom: 6cqw;
   }
   .platforms {
     font-size: 4.55cqw;
     margin: 7cqw 0 5cqw;
   }
-  .pitch p {
-    font-size: 17px;
-  }
+
   .press {
     width: 65%;
     margin: 30px auto 0;

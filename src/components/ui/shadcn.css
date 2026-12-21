@@ -1,10 +1,24 @@
-/* Only generate utilities used by registry components. Leave resets to globals.css. */
+/* Keep the site reset and scan only component source. */
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" layer(utilities) source(none);
-@source "./";
+@source "../";
+
+@custom-variant laptop (@media (max-width: 1120px));
+@custom-variant tablet (@media (max-width: 900px));
+@custom-variant phone (@media (max-width: 760px));
+@custom-variant small-phone (@media (max-width: 370px));
+@custom-variant fine-hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
 
 /* Resolve the site's section-specific tokens where each utility is used. */
 @theme inline {
+  --color-copy: var(--copy);
+  --color-base: var(--base);
   --color-background: var(--base);
   --color-foreground: var(--txt, var(--paper));
   --color-card: var(--surface, var(--raised));
@@ -22,4 +36,105 @@
   --color-border: var(--hair, var(--line));
   --color-input: var(--hair, var(--line));
   --color-ring: var(--accent, var(--gold));
+}
+
+@theme inline {
+  --text-rig: min(7vw, 114px);
+  --text-rig-mobile: min(15vw, 86px);
+  --text-result: clamp(17px, 3cqw, 22px);
+  --text-method: min(4.97vw, 75px);
+  --text-method-mobile: min(10.9vw, 58px);
+  --text-demo: clamp(16px, 1.42vw, 22px);
+  --text-demo-mobile: clamp(14px, 3.8vw, 16px);
+  --leading-demo: 1.28;
+  --spacing-studio: clamp(46px, 6vw, 96px);
+  --spacing-results: clamp(90px, 9vw, 154px);
+  --spacing-results-end: clamp(68px, 7vw, 118px);
+  --spacing-results-side: 2%;
+  --text-logo: 27px;
+  --text-small: 14px;
+  --text-caption: 15px;
+  --text-body: 16px;
+  --text-intro: 17px;
+  --text-label: 19px;
+  --text-compact: 23px;
+  --text-logo-small: 20px;
+  --text-hero: clamp(104px, min(12vw, 18svh), 184px);
+  --text-lead: clamp(18px, 1.42vw, 23px);
+  --text-section: clamp(56px, 6.6vw, 108px);
+  --text-column: clamp(26px, 3vw, 48px);
+  --text-comparison: clamp(17px, 1.4vw, 21px);
+  --text-course: clamp(18px, 1.44vw, 22px);
+  --text-lessons: clamp(32px, 3.55vw, 56px);
+  --text-product: clamp(38px, 4vw, 70px);
+  --text-price: clamp(38px, 3.8vw, 60px);
+  --text-previous: 0.52em;
+  --text-question: clamp(18px, 1.52vw, 24px);
+  --text-hero-mobile: min(16.6vw, 100px);
+  --text-section-mobile: min(12vw, 70px);
+  --text-column-mobile: clamp(19px, 5.25vw, 32px);
+  --text-emphasis: 1.25em;
+  --leading-hero: 0.98;
+  --leading-question: 1.26;
+  --leading-list: 1.35;
+  --leading-copy: 1.38;
+  --leading-note: 1.5;
+  --tracking-logo: -0.06em;
+  --tracking-hero: -0.027em;
+  --tracking-price: -0.045em;
+  --tracking-question: -0.025em;
+  --font-weight-book: 550;
+  --font-weight-strong: 650;
+  --font-weight-heavy: 750;
+  --radius-logo: 26%;
+  --color-reel: #110f15;
+  --color-button-hover: #ffda69;
+  --color-media: #15171a9c;
+  --color-media-hover: #ffffff24;
+  --color-media-border: #ffffff3b;
+  --color-camera-ink: #191719;
+  --color-column-bg: #373435;
+  --color-ticket: #eae5d6;
+  --color-page: #efe9db;
+  --color-highlight: #ffcb270a;
+  --color-tape: #d4b77aee;
+  --color-page-ink: #232120;
+  --color-ticket-ink: #242222;
+  --color-page-copy: #4a433a;
+  --color-column-copy: #c5bdb8;
+  --color-column-heading: #d4cec4;
+  --color-button-ink: #141615;
+  --background-image-grain: url(/grain.png);
+  --spacing-nav: clamp(24px, 3vw, 56px);
+  --spacing-columns: 8%;
+  --spacing-ticket: 7%;
+  --spacing-section: clamp(72px, 7vw, 118px);
+  --spacing-faq: clamp(70px, 8vw, 130px);
+  --spacing-gutter: 3vw;
+  --spacing-hero: clamp(42px, 4vw, 70px);
+  --spacing-course: 2vw;
+  --spacing-hero-end: clamp(56px, 6.6vw, 112px);
+  --spacing-comparison: calc(3vw + 30px);
+  --spacing-cell: 4%;
+  --spacing-inset: 5%;
+  --spacing-paper: 9%;
+  --spacing-offer: 5vw;
+  --spacing-wide-gutter: 6vw;
+  --spacing-media: 10%;
+  --spacing-narrow-paper: 7%;
+  --spacing-paper-mobile: 10%;
+  --shadow-paper: 0 15px 28px #0005;
+  --color-rule: #fff5;
+  --color-divider: #fff3;
+  --color-nav: #fff6;
+  --color-price-rule: #13141247;
+  --color-paper-rule: #211f2055;
+  --color-perforation: #241f2144;
+  --background-image-transport: linear-gradient(transparent, #07090bcc);
+}
+@utility list-lessons {
+  list-style: decimal-leading-zero;
+}
+@utility rounded-inherit {
+  border-radius: inherit;
 }

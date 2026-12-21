@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import styles from "./live.module.css";
+import styles from "./marquee.module.css";
 
 const features = ["3D fretboards", "Scrolling tabs", "60 fps", "Guitar + bass"];
 
