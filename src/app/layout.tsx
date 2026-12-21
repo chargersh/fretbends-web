@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import "./globals.css";
+import "@/components/ui/shadcn.css";
 
 export const metadata: Metadata = {
   title: "Fretbends Creator Kit | Make 3D guitar and bass reels",

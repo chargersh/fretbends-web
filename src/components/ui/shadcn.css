@@ -1,0 +1,25 @@
+/* Only generate utilities used by registry components. Leave resets to globals.css. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+
+/* Resolve the site's section-specific tokens where each utility is used. */
+@theme inline {
+  --color-background: var(--base);
+  --color-foreground: var(--txt, var(--paper));
+  --color-card: var(--surface, var(--raised));
+  --color-card-foreground: var(--txt, var(--paper));
+  --color-popover: var(--surface, var(--raised));
+  --color-popover-foreground: var(--txt, var(--paper));
+  --color-primary: var(--accent, var(--gold));
+  --color-primary-foreground: var(--ink);
+  --color-secondary: var(--surface, var(--raised));
+  --color-secondary-foreground: var(--txt, var(--paper));
+  --color-muted: var(--surface, var(--raised));
+  --color-muted-foreground: var(--copy, var(--muted));
+  --color-accent: var(--accent, var(--gold));
+  --color-accent-foreground: var(--ink);
+  --color-border: var(--hair, var(--line));
+  --color-input: var(--hair, var(--line));
+  --color-ring: var(--accent, var(--gold));
+}
