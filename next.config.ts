@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // oxlint-disable-next-line eslint/require-await -- Next.js requires a Promise for static redirects.
+  async redirects() {
+    return [{ source: "/live", destination: "/", permanent: false }];
+  },
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

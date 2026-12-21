@@ -1,0 +1,153 @@
+.compare,
+.course {
+  width: var(--frame);
+  margin: auto;
+  padding-block: clamp(72px, 7vw, 118px);
+}
+.compare {
+  border-top: 1px solid #fff5;
+}
+.compare h2,
+.course h2 {
+  font-size: clamp(56px, 6.6vw, 108px);
+}
+.compare em,
+.course em {
+  font-style: normal;
+  color: var(--accent);
+}
+.compare h2 {
+  text-align: center;
+  margin-bottom: clamp(38px, 4vw, 70px);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 1080px);
+  margin: auto;
+}
+.pair h3 {
+  font-size: clamp(26px, 3vw, 48px);
+  padding: 16px 3vw;
+  background: #373435;
+  color: #d4cec4;
+}
+.pair h3:last-child {
+  background: url(/grain.png), var(--accent);
+  background-blend-mode: soft-light;
+  color: #211f20;
+}
+.pair p {
+  position: relative;
+  padding: 22px 4% 22px calc(3vw + 30px);
+  border-bottom: 1px solid #fff3;
+  font-size: clamp(17px, 1.4vw, 21px);
+  line-height: 1.38;
+  color: #c5bdb8;
+}
+.pair p::before {
+  position: absolute;
+  left: 3vw;
+  content: "×";
+  font-weight: 750;
+}
+.pair p:last-child {
+  color: var(--txt);
+  background: #ffcb270a;
+  font-weight: 600;
+}
+.pair p:last-child::before {
+  content: "✓";
+  color: var(--accent);
+}
+.course > div:first-child p {
+  font-size: clamp(18px, 1.44vw, 22px);
+  max-width: 29em;
+}
+.course {
+  padding-top: 2vw;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.course > div:first-child p {
+  margin: 25px 0 30px;
+}
+.paper {
+  position: relative;
+  color: #232120;
+  background: url(/grain.png), #efe9db;
+  background-blend-mode: soft-light;
+  padding: 9%;
+  transform: rotate(2deg);
+  box-shadow: 0 15px 28px #0005;
+}
+.paper::before {
+  content: "";
+  position: absolute;
+  left: 32%;
+  top: -3%;
+  width: 36%;
+  height: 8%;
+  background: url(/grain.png), #d4b77aee;
+  background-blend-mode: overlay;
+  transform: rotate(-6deg);
+}
+.paper h3 {
+  font-size: clamp(32px, 3.55vw, 56px);
+  margin-bottom: 28px;
+}
+.paper ol {
+  list-style: decimal-leading-zero;
+  padding-left: 28px;
+}
+.paper li {
+  border-top: 1px solid #211f2055;
+  padding: 14px 0;
+}
+.paper li:last-child {
+  padding-bottom: 0;
+}
+.paper li::marker {
+  font-weight: 750;
+}
+.paper li b {
+  font-size: 19px;
+}
+.paper li p {
+  font-size: 16px;
+  line-height: 1.38;
+  color: #4a433a;
+}
+@media (max-width: 760px) {
+  .compare,
+  .course {
+    padding-block: 58px;
+  }
+  .compare h2,
+  .course h2 {
+    font-size: min(12vw, 70px);
+  }
+  .pair h3 {
+    font-size: clamp(19px, 5.25vw, 32px);
+    padding: 13px 8px;
+  }
+  .pair p {
+    font-size: 15px;
+    padding: 14px 10px 14px 0;
+  }
+  .pair p:last-child {
+    padding-left: 12px;
+  }
+  .pair p::before {
+    display: none;
+  }
+  .course {
+    display: block;
+  }
+  .paper {
+    margin-top: 56px;
+    padding: 10% 7%;
+  }
+}

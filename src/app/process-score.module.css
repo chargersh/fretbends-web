@@ -1,0 +1,249 @@
+.score {
+  --teal: #007a7d;
+  background: url(/grain.png), var(--sheet);
+  background-blend-mode: soft-light;
+  color: var(--base);
+  box-shadow:
+    0 2cqw 5cqw #0009,
+    0 0.4cqw 0.8cqw #0004;
+  padding: 3cqw 4cqw;
+  font:
+    800 20px Fig,
+    sans-serif;
+}
+.score div {
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  font: 400 5cqw var(--head);
+  text-transform: uppercase;
+  margin-bottom: 1cqw;
+}
+.score div > span {
+  font:
+    750 2.7cqw Fig,
+    sans-serif;
+  padding: 0.2em 0.5em;
+  background: var(--accent);
+}
+.score small {
+  margin-left: auto;
+  color: #006366;
+  animation: read 200ms var(--out);
+  font:
+    750 max(10px, 2.7cqw) Fig,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+.wave {
+  opacity: 0.33;
+}
+.match {
+  stroke: var(--teal);
+  animation: scan var(--cue) linear both;
+}
+.score svg {
+  display: block;
+  fill: currentColor;
+}
+.note {
+  stroke: var(--sheet);
+  stroke-width: 6;
+  paint-order: stroke;
+}
+.cursor {
+  fill: #009da4;
+  opacity: 0;
+}
+[data-reading="cursor"] .cursor {
+  animation: calibrate var(--cue) var(--move) forwards;
+}
+[data-reading="track"] .cursor,
+[data-reading="sync"] .cursor {
+  opacity: 1;
+  animation: sweep var(--cue) linear forwards;
+}
+
+[data-reading="track"] .cursor {
+  animation-duration: calc(var(--cue) - 140ms);
+}
+.score[data-reading="region"] svg {
+  animation: reveal var(--cue) var(--out);
+}
+@keyframes reveal {
+  from {
+    clip-path: inset(0 0 100%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes calibrate {
+  0% {
+    opacity: 0;
+    transform: translateX(160px);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(34px);
+  }
+  68% {
+    opacity: 1;
+    transform: translateX(72px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(44px);
+  }
+}
+@keyframes sweep {
+  from {
+    transform: translateX(44px);
+  }
+  to {
+    transform: translateX(458px);
+  }
+}
+@keyframes read {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+.swatches {
+  display: flex;
+  gap: 1cqw;
+}
+.swatches i {
+  background: #ce4936;
+  width: max(10px, 3cqw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  animation: sample 360ms var(--out) both;
+}
+.swatches i:nth-child(2) {
+  background: #369043;
+  animation-delay: 160ms;
+}
+.swatches i:nth-child(3) {
+  background: #315dd2;
+  animation-delay: 320ms;
+}
+.swatches i:last-child {
+  background: #009da4;
+  animation-delay: 480ms;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@keyframes sample {
+  from {
+    opacity: 0;
+    transform: translateY(30%);
+  }
+  55% {
+    transform: scale(1.16);
+  }
+}
+.crop,
+.strings,
+.bands,
+.connector {
+  stroke: var(--teal);
+}
+.crop {
+  transform-origin: 50% 33%;
+  animation: lock 650ms var(--out);
+}
+@keyframes lock {
+  from {
+    transform: scale(0.82);
+    opacity: 0;
+  }
+}
+.strings {
+  stroke-width: 3;
+  animation: reveal var(--cue) steps(6, end) both;
+  transform-box: fill-box;
+}
+.hit {
+  fill: var(--accent);
+}
+.hit,
+.connector {
+  animation: read 180ms calc(var(--at) * var(--cue)) var(--out) backwards;
+}
+[data-reading="sync"] .connector {
+  animation-name: reveal;
+}
+[data-reading="hammer"] .hammer,
+[data-reading="slide"] .slides {
+  stroke: var(--teal);
+  stroke-width: 5;
+  animation: scan 650ms var(--out);
+}
+.chords {
+  stroke: var(--accent);
+  stroke-width: 26;
+  animation: pairs var(--cue) linear;
+}
+@keyframes pairs {
+  0%,
+  30% {
+    clip-path: inset(0 40% 0 0);
+  }
+  31%,
+  60% {
+    clip-path: inset(0 29% 0 0);
+  }
+  61%,
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes scan {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+[data-reading="extract"] .wave,
+.bands {
+  opacity: 1;
+  stroke: var(--teal);
+  animation: scan var(--cue) var(--out);
+}
+[data-reading="notes"] .note {
+  fill: var(--teal);
+}
+.timing {
+  stroke: var(--teal);
+  fill: var(--teal);
+}
+.peak {
+  animation: read 250ms var(--out);
+}
+[data-reading="offset"] .peak {
+  stroke: #b64a22;
+  fill: #b64a22;
+  transform: translateX(-14px);
+  animation: measure 650ms var(--out);
+}
+[data-reading="pitch"] .peak {
+  animation: align 550ms var(--out);
+}
+[data-reading="resolve"] .timing {
+  animation: read 250ms var(--out);
+}
+@keyframes measure {
+  from {
+    transform: translateX(0);
+  }
+}
+@keyframes align {
+  from {
+    transform: translateX(-14px);
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="840" viewBox="0 0 1600 840" fill="none">
+ <defs>
+  <linearGradient id="wire"><stop stop-color="#ffe2a5" stop-opacity="0"/><stop offset=".18" stop-color="#ffe2a5" stop-opacity=".26"/><stop offset=".45" stop-color="#fde7bf" stop-opacity=".06"/><stop offset=".74" stop-color="#fff5e0" stop-opacity=".08"/><stop offset=".91" stop-color="#ffce74" stop-opacity=".28"/><stop offset="1" stop-color="#ffdd9c" stop-opacity="0"/></linearGradient>
+  <radialGradient id="dust"><stop stop-color="#fff5d6"/><stop offset=".08" stop-color="#ffcb64" stop-opacity=".75"/><stop offset=".25" stop-color="#fda744" stop-opacity=".23"/><stop offset="1" stop-color="#fca74b" stop-opacity="0"/></radialGradient>
+ </defs>
+ <g transform="rotate(-13 800 425)" stroke="url(#wire)" stroke-width=".85">
+  <ellipse cx="800" cy="425" rx="902" ry="210"/>
+  <ellipse cx="800" cy="425" rx="936" ry="219" opacity=".34"/>
+  <ellipse cx="800" cy="425" rx="1004" ry="245" opacity=".45"/>
+  <g fill="url(#dust)" stroke="none"><circle cx="206" cy="583" r="20"/><circle cx="1461" cy="282" r="15"/><circle cx="118" cy="280" r="9"/></g>
+ </g>
+</svg>

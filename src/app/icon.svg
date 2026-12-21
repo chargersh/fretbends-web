@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1254" height="1254" viewBox="0 0 1000 1000">
+<defs>
+<path id="pick" d="M500 94 C735 94 888 174 888 340 C888 508 689 802 551 909 Q500 950 449 909 C311 802 112 508 112 340 C112 174 265 94 500 94Z"/>
+<clipPath id="inside"><use href="#pick"/></clipPath>
+<linearGradient id="warm" x2="0" y2="1"><stop stop-color="#ffdc4c"/><stop offset="1" stop-color="#ff6915"/></linearGradient>
+<radialGradient id="light"><stop stop-color="#fffab4"/><stop offset=".35" stop-color="#ffac12" stop-opacity=".85"/><stop offset="1" stop-color="#ff6300" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1000" height="1000" fill="#14071f"/>
+<use href="#pick" fill="#ffbf09"/>
+<g clip-path="url(#inside)">
+<g transform="translate(509 455) rotate(21)">
+<rect x="-600" y="-188" width="1200" height="376" fill="#14071f"/>
+
+
+<g stroke="#ffbf09" fill="none">
+<path d="M-202 -188v376" stroke-width="24"/><path d="M202 -188v376" stroke-width="24"/>
+<path id="string-1" d="M-600 -150 H600" stroke-width="12"/><path id="string-2" d="M-600 -90 H600" stroke-width="13.1"/><path id="string-3" d="M-600 -30 H-150 C-72 -30 -78 -64 0 -64 S72 -30 150 -30 H600" stroke-width="14.2"/><path id="string-4" d="M-600 30 H600" stroke-width="15.3"/><path id="string-5" d="M-600 90 H600" stroke-width="16.4"/><path id="string-6" d="M-600 150 H600" stroke-width="17.5"/>
+</g>
+<circle cy="-19" r="120" fill="url(#light)"/>
+<circle cy="-19" r="37" fill="#fffce2"/>
+</g></g>
+<use href="#pick" fill="none" stroke="#ffbf09" stroke-width="14"/>
+</svg>

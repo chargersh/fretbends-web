@@ -1,0 +1,696 @@
+.method {
+  --sheet: #f4eddd;
+  --move: cubic-bezier(0.77, 0, 0.175, 1);
+  width: var(--frame);
+  margin: auto;
+  padding-block: clamp(56px, 6vw, 100px);
+  border-top: 1px solid #fff5;
+  display: grid;
+  grid-template-columns: 46% 50%;
+  gap: clamp(18px, 2vw, 32px) 4%;
+  position: relative;
+}
+.method h2 {
+  font-size: min(4.97vw, 75px);
+}
+.intro {
+  margin-top: 0.8em;
+  font-size: clamp(16px, 1.42vw, 22px);
+  line-height: 1.28;
+}
+.method em {
+  color: var(--accent);
+  font-style: normal;
+}
+.summary {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.message,
+.stage {
+  pointer-events: none;
+  user-select: none;
+}
+.prompt {
+  padding: 1em 4.2em 1em 1.15em;
+  font-size: clamp(17px, 1.58vw, 24px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--base);
+  background: url(/grain.png), var(--sheet);
+  background-blend-mode: soft-light;
+  position: relative;
+  box-shadow: 0 6px 16px #0003;
+}
+.request {
+  display: grid;
+  max-width: 17em;
+}
+.request span {
+  grid-area: 1/1;
+}
+.prompt[data-sent="false"] .request span:first-child {
+  visibility: hidden;
+}
+.source {
+  font-size: max(0.68em, 13px);
+  display: flex;
+  gap: 0.45em;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin-bottom: 0.65em;
+  color: #585147;
+}
+.source svg {
+  width: 1.15em;
+}
+.typing::after {
+  content: "";
+  border-right: 2px solid;
+  animation: blink 0.7s steps(2) infinite;
+}
+.send {
+  position: absolute;
+  width: 2.3em;
+  height: 2.3em;
+  bottom: 1em;
+  right: 1em;
+  display: grid;
+  place-items: center;
+  color: var(--base);
+  background: var(--accent);
+  box-shadow: inset 0 0 0 2px;
+}
+.prompt[data-sent="true"] .send {
+  background: transparent;
+  box-shadow: none;
+}
+.prompt[data-sent="true"] .send svg {
+  animation: detail 250ms var(--out);
+}
+.send:has(.pointer) {
+  animation: press 160ms 2.86s var(--out);
+}
+.send svg:first-child {
+  width: 56%;
+}
+.pointer {
+  width: 68%;
+  position: absolute;
+  left: 56%;
+  top: 56%;
+  filter: drop-shadow(0 3px 2px #0004);
+  animation: click 850ms 2.35s var(--move) both;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+@keyframes press {
+  50% {
+    transform: scale(0.91);
+  }
+}
+@keyframes click {
+  0% {
+    transform: translate(125%, 130%);
+    opacity: 0;
+  }
+  25%,
+  80% {
+    opacity: 1;
+  }
+  60%,
+  80% {
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(20%, 30%);
+  }
+}
+.handoff {
+  display: flex;
+  align-items: center;
+  gap: 0.65em;
+  font-size: clamp(15px, 1.35vw, 21px);
+  margin-bottom: 0.35em;
+  color: var(--txt);
+}
+.handoff svg {
+  width: 1.08em;
+  color: var(--accent);
+  flex: none;
+}
+.handoff b {
+  color: var(--accent);
+}
+.handoff[data-sent="true"] svg {
+  animation: handoff 400ms var(--out);
+}
+@keyframes handoff {
+  from {
+    opacity: 0;
+    transform: translate(-3px, -6px);
+  }
+}
+.log {
+  list-style: none;
+  font-size: clamp(16px, 1.38vw, 21px);
+  font-weight: 600;
+}
+.log li {
+  position: relative;
+  height: 2.32em;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  border-bottom: 1px solid var(--hair);
+  color: #a39d94;
+  transition: color 200ms ease;
+}
+.log b {
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentColor;
+  animation: progress var(--duration) linear both;
+}
+@keyframes progress {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.log li:last-child {
+  border: none;
+}
+.log [data-done="true"] {
+  color: var(--txt);
+}
+.log [data-active="true"],
+.log span {
+  color: var(--accent);
+}
+.log small {
+  margin-left: auto;
+  font-weight: 550;
+  font-size: 0.82em;
+  animation: detail 250ms var(--out);
+}
+.log [data-done="true"] small {
+  color: #c3beb4;
+}
+.log span {
+  width: 1em;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.12em;
+}
+.log span:empty::after {
+  width: 0.56em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1.5px solid #a39d94;
+  content: "";
+}
+.log i {
+  width: 0.15em;
+  height: 0.88em;
+  background: currentColor;
+  animation: meter 0.4s ease infinite alternate;
+}
+.log i:nth-child(2) {
+  animation-delay: -0.3s;
+}
+.log i:last-child {
+  animation-delay: -0.15s;
+}
+@keyframes detail {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+@keyframes meter {
+  to {
+    transform: scaleY(0.3);
+  }
+}
+
+/* The record stays in place as the sheet music, rig and proofs pass over it. */
+.stage {
+  grid-area: 1 / 2 / 4;
+  align-self: center;
+  container-type: inline-size;
+}
+.art {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 1.05;
+  display: grid;
+  place-items: center;
+}
+.art > div {
+  position: absolute;
+  transition:
+    transform 650ms var(--out),
+    opacity 300ms ease;
+}
+.burst {
+  inset: -2% -6% -2% -3%;
+  rotate: -7deg;
+  background:
+    radial-gradient(#211f20 1px, transparent 1.4px) 0 0/5px 5px,
+    url(/grain.png),
+    var(--accent);
+  background-blend-mode: normal, soft-light, normal;
+  clip-path: polygon(
+    0 44%,
+    29% 42%,
+    7% 26%,
+    34% 34%,
+    20% 8%,
+    39% 25%,
+    40% 0,
+    48% 22%,
+    62% 2%,
+    60% 27%,
+    88% 7%,
+    73% 33%,
+    100% 24%,
+    79% 44%,
+    98% 49%,
+    76% 57%,
+    100% 76%,
+    66% 65%,
+    80% 95%,
+    58% 72%,
+    56% 100%,
+    46% 79%,
+    29% 98%,
+    33% 73%,
+    2% 93%,
+    23% 64%,
+    0 67%,
+    26% 53%
+  );
+}
+.art .vinyl {
+  top: 12%;
+  right: 6%;
+  width: 71%;
+  animation: none;
+}
+.art:is([data-cue="download"], [data-cue="trim"]) .vinyl {
+  transform: translateX(6%) rotate(54deg);
+}
+.sleeve,
+.output {
+  background: url(/grain.png), var(--sheet);
+  background-blend-mode: soft-light;
+  color: var(--base);
+  box-shadow:
+    0 2cqw 5cqw #0009,
+    0 0.4cqw 0.8cqw #0004;
+}
+.sleeve {
+  width: 51%;
+  left: 9%;
+  padding: 2.4cqw;
+  transform: rotate(-9deg);
+  font:
+    700 2.9cqw/1 Fig,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.sleeve div {
+  aspect-ratio: 1;
+  background: url(/reels/layla-cover.webp) center/cover;
+}
+.sleeve strong {
+  display: block;
+  font: 400 9cqw/1 var(--head);
+  text-transform: uppercase;
+  margin-block: 1.8cqw 0.65cqw;
+}
+.sleeve::after {
+  content: "";
+  position: absolute;
+  top: -3%;
+  left: 25%;
+  width: 50%;
+  height: 9%;
+  background: url(/grain.png), #d2bd8cde;
+  background-blend-mode: soft-light;
+  rotate: 5deg;
+}
+.art:not([data-step="-1"], [data-step="0"]) .sleeve {
+  transform: translate(-8%, -12%) rotate(-16deg) scale(0.8);
+}
+.art [data-show="false"] {
+  opacity: 0;
+  transform: translateY(10%) scale(0.94);
+}
+.sheet {
+  width: 90%;
+  transform: rotate(5deg) translateY(14%);
+}
+.rig {
+  width: 113%;
+  aspect-ratio: 2.5;
+  transform: rotate(32deg);
+  background: url(/studio/surf.webp) center/contain;
+  filter: drop-shadow(0 2cqw 1.5cqw #000a);
+}
+.rig div {
+  position: absolute;
+  inset: 0;
+  background: #25dacd;
+  mask: url(/studio/surf-rim.webp) center/contain;
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 400ms ease;
+}
+:is([data-cue="lights"], [data-cue="motion"]) .rig {
+  transform: rotate(38deg) scale(1.09);
+}
+:is([data-cue="lights"], [data-cue="motion"]) .rig div {
+  opacity: 1;
+}
+.proofs {
+  display: flex;
+  gap: 1.5cqw;
+  background: #171616;
+  padding: 5cqw 1.5cqw;
+  transform: rotate(-7deg);
+  box-shadow: 0 2cqw 5cqw #0008;
+}
+.proofs::before,
+.proofs::after {
+  content: "";
+  position: absolute;
+  inset: 1.4cqw 1.5cqw auto;
+  height: 2.1cqw;
+  background: repeating-linear-gradient(
+    to right,
+    var(--sheet) 0 2.8cqw,
+    transparent 2.8cqw 4.5cqw
+  );
+}
+.proofs::after {
+  top: auto;
+  bottom: 1.4cqw;
+}
+.proofs i {
+  position: relative;
+  width: 30cqw;
+  aspect-ratio: 9/16;
+  background: url(/reels/layla-proofs.jpg) left/300% auto;
+}
+.proofs i:nth-child(2) {
+  background-position: center;
+  animation-delay: 0.45s;
+}
+.proofs i:nth-child(3) {
+  background-position: right;
+  animation-delay: 0.9s;
+}
+[data-cue="proofs"] .proofs i {
+  animation-name: inspect;
+  animation-duration: 550ms;
+  animation-timing-function: var(--out);
+  animation-fill-mode: backwards;
+}
+@keyframes inspect {
+  from {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+.output {
+  width: 51%;
+  transform: rotate(5deg) translateX(8%);
+  padding: 1.2cqw;
+}
+.preview {
+  aspect-ratio: 9/16;
+  background: #161519 url(/reels/layla.webp) center/cover;
+}
+.preview video {
+  display: block;
+  width: 100%;
+}
+.output strong {
+  position: absolute;
+  bottom: 6%;
+  right: -31%;
+  background: url(/grain.png), var(--accent);
+  background-blend-mode: soft-light;
+  padding: 0.18em 0.38em;
+  font: 400 5cqw/1.1 var(--head);
+  text-transform: uppercase;
+  box-shadow: 0 0.6cqw #151314;
+  rotate: -12deg;
+  animation: detail 250ms var(--out);
+}
+[data-cue="render"] .output::before {
+  content: "";
+  position: absolute;
+  inset: 1.2cqw;
+  background: url(/reels/layla.webp) center/cover;
+  filter: grayscale(1) brightness(0.55);
+}
+[data-cue="render"] .preview {
+  position: relative;
+  animation: render calc(var(--cue) - 140ms) linear;
+}
+@keyframes render {
+  from {
+    clip-path: inset(0 0 98%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+.method[data-playing="false"] * {
+  transition: none;
+  animation: none;
+}
+@media (max-width: 950px) {
+  .prompt {
+    font-size: 15px;
+  }
+  .log {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  .method {
+    width: min(90vw, 480px);
+    grid-template-columns: 1fr;
+    row-gap: 12px;
+    padding-block: 32px;
+  }
+  .method h2 {
+    font-size: min(10.9vw, 58px);
+  }
+  .intro {
+    font-size: clamp(14px, 3.8vw, 16px);
+    margin-top: 0.55em;
+  }
+  .stage {
+    grid-area: auto;
+    width: min(90%, 36svh);
+    margin: 4px auto;
+  }
+  .handoff {
+    font-size: clamp(13px, 3.8vw, 16px);
+  }
+  .log {
+    font-size: clamp(14px, 4vw, 17px);
+  }
+  .log li {
+    height: 2.04em;
+  }
+  .prompt {
+    font-size: clamp(14px, 4.1vw, 18px);
+    padding: 0.8em 3.8em 0.8em 0.9em;
+  }
+  .send {
+    right: 0.8em;
+    bottom: 0.8em;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 740px) {
+  .method {
+    row-gap: 9px;
+    padding-block: 20px;
+    scroll-margin-top: 0;
+  }
+  .stage {
+    width: min(84%, 33svh);
+    margin: 0 auto;
+  }
+  .log li {
+    height: 2em;
+  }
+}
+
+.source {
+  position: relative;
+  width: fit-content;
+}
+[data-source="true"] .source::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -0.16em;
+  height: 2px;
+  background: currentColor;
+  animation: progress 550ms var(--out);
+}
+.clip,
+.proofs strong,
+.output small {
+  position: absolute;
+  background: url(/grain.png), var(--accent);
+  background-blend-mode: soft-light;
+  color: var(--base);
+  padding: 0.48em 0.75em;
+  font:
+    750 max(11px, 3.05cqw)/1.2 Fig,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0.6cqw #151314;
+  animation: detail 250ms var(--out);
+}
+.clip {
+  right: 4%;
+  bottom: 18%;
+  width: max(47%, 9em);
+  rotate: 6deg;
+}
+.clip div {
+  position: relative;
+  margin-top: 0.4em;
+  height: 0.4em;
+  background: #211f2044;
+}
+.clip div::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--base);
+  animation: progress calc(var(--cue) - 140ms) linear both;
+}
+[data-cue="trim"] .clip div::before {
+  inset: -25% 7% -25% 5%;
+  border-inline: 3px solid;
+  background: #211f20aa;
+  animation: trim 650ms var(--out);
+}
+@keyframes trim {
+  from {
+    transform: scaleX(1.13);
+  }
+}
+.rig svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: visible;
+}
+.focus {
+  transform-origin: 30% 50%;
+  color: var(--accent);
+  filter: drop-shadow(0 3px 4px #000b);
+  animation: frame var(--cue) var(--out) both;
+}
+@keyframes frame {
+  from {
+    opacity: 0;
+    transform: translateX(20%) scale(1.36);
+  }
+  50%,
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.slide {
+  color: #68fff1;
+  fill: white;
+  stroke-width: 6;
+  filter: drop-shadow(0 0 7px #00fada);
+}
+.slide circle {
+  animation: glide var(--cue) var(--move) both;
+}
+@keyframes glide {
+  0%,
+  20% {
+    transform: translateX(0);
+  }
+  75%,
+  100% {
+    transform: translateX(-85px);
+  }
+}
+[data-cue="legibility"] .proofs i::after,
+[data-cue="alignment"] .proofs i::after {
+  content: "";
+  position: absolute;
+  inset: 13% 3% 66%;
+  border: max(1px, 0.35cqw) solid var(--accent);
+  animation: detail 250ms var(--out) backwards;
+}
+[data-cue="alignment"] .proofs i::after {
+  inset: 50% 20% 22% 24%;
+  border-radius: 50%;
+}
+[data-cue="alignment"] .proofs i:first-child::after {
+  inset: 34% 50% 49% 13%;
+}
+[data-cue="alignment"] .proofs i:last-child::after {
+  inset: 42% 43% 37% 20%;
+}
+.proofs i:nth-child(2)::after {
+  animation-delay: 200ms;
+}
+.proofs i:nth-child(3)::after {
+  animation-delay: 400ms;
+}
+.proofs strong {
+  z-index: 1;
+  bottom: -3%;
+  right: 5%;
+  rotate: 4deg;
+}
+.output small {
+  bottom: 5%;
+  right: -10%;
+  rotate: -8deg;
+  white-space: nowrap;
+}
+[data-cue="mix"] .output small::after,
+[data-cue="verify"] .output small::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.22em;
+  background: var(--base);
+  animation: progress var(--cue) linear;
+}
