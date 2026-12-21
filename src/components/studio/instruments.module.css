@@ -31,40 +31,6 @@
 .rim[data-model="surf"] {
   mask-image: url("/studio/surf-rim.webp");
 }
-.studio {
-  width: var(--frame);
-  margin: 0 auto 6vw;
-  border-block: 1px solid #fff5;
-  padding: clamp(46px, 6vw, 96px) 0;
-}
-.heading {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 44px;
-}
-.heading h2 {
-  font-size: min(7vw, 114px);
-}
-.heading em {
-  color: var(--accent);
-  font-style: normal;
-}
-.heading p {
-  max-width: 27em;
-  margin-bottom: 4px;
-}
-.stage {
-  display: grid;
-  grid-template-columns: 24% 1fr;
-  gap: 28px 4%;
-  align-items: stretch;
-}
-.studio fieldset {
-  min-width: 0;
-  border: 0;
-}
 .setlist {
   display: grid;
 }
@@ -152,14 +118,6 @@
 .camera {
   position: relative;
   filter: drop-shadow(0 26px 13px #070506a8);
-}
-.model {
-  position: relative;
-}
-.model img {
-  display: block;
-  width: 100%;
-  height: auto;
 }
 .rim {
   transition: background-color 0.22s;
@@ -261,25 +219,11 @@
   outline: 2px solid #fff;
   outline-offset: 3px;
 }
-.angles button {
-  border: 1px solid #fff6;
-  padding: 10px 15px;
-  font-size: 15px;
-  font-weight: 650;
-  min-height: 44px;
-}
-.angles button[aria-pressed="true"] {
-  color: #191719;
-  background: var(--accent);
-  border-color: var(--accent);
-}
-
 @media (hover: hover) and (pointer: fine) {
   .perform:hover {
     transform: translateY(-2px);
   }
-  .setlist button[aria-pressed="false"]:hover,
-  .angles button[aria-pressed="false"]:hover {
+  .setlist button[aria-pressed="false"]:hover {
     color: var(--accent);
   }
   .lights button:hover {
@@ -295,27 +239,8 @@
     display: grid;
     grid-template-columns: 98px 1fr;
   }
-  .heading p {
-    max-width: 44%;
-  }
 }
 @media (max-width: 760px) {
-  .heading {
-    display: block;
-    margin-bottom: 24px;
-  }
-  .heading h2 {
-    font-size: min(15vw, 86px);
-  }
-  .heading p {
-    max-width: none;
-    margin-top: 18px;
-  }
-  .stage {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
   .shot {
     order: -1;
     position: sticky;
@@ -359,10 +284,6 @@
   }
   .lights button::before {
     width: min(65%, 36px);
-  }
-  .angles button {
-    flex: auto;
-    padding-inline: 6px;
   }
 }
 
